@@ -28,7 +28,7 @@ def line_by_year(rows):
             [int(y) for y in years], [counts[y] for y in years], marker="o", label=fw
         )
     ax.legend()
-    save(fig, ax, "by_year.png", "Р§РёСЃР»Рѕ СЃРѕР·РґР°РЅРЅС‹С… РїСЂРѕРµРєС‚РѕРІ РїРѕ РіРѕРґР°Рј", "Р“РѕРґ", "РџСЂРѕРµРєС‚РѕРІ")
+    save(fig, ax, "by_year.png", "Число созданных проектов по годам", "Год", "Проектов")
 
 
 def bar_by_framework(rows):
@@ -38,8 +38,9 @@ def bar_by_framework(rows):
     items = sorted(totals.items(), key=lambda i: -i[1])
     fig, ax = plt.subplots()
     ax.bar([i[0] for i in items], [i[1] for i in items])
+    ax.set_ylim(bottom=0)
     save(
-        fig, ax, "by_framework.png", "РЎСѓРјРјР° Р·РІС‘Р·Рґ РїРѕ С„СЂРµР№РјРІРѕСЂРєР°Рј", "Р¤СЂРµР№РјРІРѕСЂРє", "Р—РІС‘Р·РґС‹"
+        fig, ax, "by_framework.png", "Сумма звёзд по фреймворкам", "Фреймворк", "Звёзды"
     )
 
 
@@ -50,16 +51,16 @@ def histogram(rows):
         fig,
         ax,
         "histogram.png",
-        "Р Р°СЃРїСЂРµРґРµР»РµРЅРёРµ Р·РІС‘Р·Рґ РїРѕ РїСЂРѕРµРєС‚Р°Рј",
-        "Р—РІС‘Р·РґС‹",
-        "РљРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕРµРєС‚РѕРІ",
+        "Распределение звёзд по проектам",
+        "Звёзды",
+        "Количество проектов",
     )
 
 
 def scatter_stars_forks(rows):
     fig, ax = plt.subplots()
     ax.scatter([r["forks"] for r in rows], [r["stars"] for r in rows], s=10, alpha=0.4)
-    save(fig, ax, "scatter.png", "Р—РІС‘Р·РґС‹ Рё С„РѕСЂРєРё РїСЂРѕРµРєС‚РѕРІ", "Р¤РѕСЂРєРё", "Р—РІС‘Р·РґС‹")
+    save(fig, ax, "scatter.png", "Звёзды и форки проектов", "Форки", "Звёзды")
 
 
 def make_charts(rows):
